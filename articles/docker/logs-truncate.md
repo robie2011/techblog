@@ -1,6 +1,6 @@
 # Docker JSON Logs: Limit, Check, Reset
 
-Docker can limit container log growth globally through `daemon.json`, and those defaults apply to newly created containers that use the selected log driver.[1][2]
+Docker can limit container log growth globally through `daemon.json`, and those defaults apply to newly created containers that use the selected log driver.
 
 ## Set a global max log size
 
@@ -16,7 +16,7 @@ Add or edit `/etc/docker/daemon.json` like this:
 }
 ```
 
-`max-size` defines the size of each log file, and `max-file` defines how many rotated files Docker keeps for each container.[1][3]
+`max-size` defines the size of each log file, and `max-file` defines how many rotated files Docker keeps for each container.
 
 After changing the file, restart Docker:
 
@@ -24,11 +24,11 @@ After changing the file, restart Docker:
 sudo systemctl restart docker
 ```
 
-The new defaults affect newly created containers, not existing ones.[1][4][5]
+The new defaults affect newly created containers, not existing ones.
 
 ## Check the size of existing log files
 
-Docker JSON logs are typically stored under `/var/lib/docker/containers/<container-id>/<container-id>-json.log`.[6][7]
+Docker JSON logs are typically stored under `/var/lib/docker/containers/<container-id>/<container-id>-json.log`.
 
 To list the biggest current JSON log files:
 
@@ -52,6 +52,6 @@ To empty all Docker JSON logs without deleting the files:
 sudo truncate -s 0 /var/lib/docker/containers/*/*-json.log
 ```
 
-`truncate -s 0` clears the file contents while keeping the file in place so Docker can continue writing to it.[8][6]
+`truncate -s 0` clears the file contents while keeping the file in place so Docker can continue writing to it.
 
-This is useful as a one-time cleanup, but long-term control should come from log rotation settings rather than repeated manual truncation.[9][10]
+This is useful as a one-time cleanup, but long-term control should come from log rotation settings rather than repeated manual truncation.
